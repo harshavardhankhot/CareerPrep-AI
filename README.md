@@ -51,38 +51,6 @@ Data Viz	Chart.js 4.4	Clean client-side radar and doughnut visualizations
 AI Engine	Google Gemini + Deterministic Rubric Engine	Hybrid architecture: Gemini cloud inference when key is provided; intelligent offline question bank and NLP rubric evaluator in Demo Mode
 Audio/Speech	Browser MediaRecorder & Web Speech API	Client-side audio recording and real-time speech-to-text without heavy external speech server dependencies
 Testing	Pytest 9.1	Automated test suite verifying models, routes, filtering, and evaluation rubrics
-4. System Architecture
-+-----------------------------------------------------------------------------+
-|                                CLIENT BROWSER                               |
-|  [HTML5 / Jinja2]   [CSS3 Dark-Blue]   [MediaRecorder]   [Web Speech STT]   |
-+-----------------------------------------------------------------------------+
-                                       ▲
-                                       │ HTTP / JSON API
-                                       ▼
-+-----------------------------------------------------------------------------+
-|                              FLASK BACKEND                                  |
-|                                                                             |
-|   ┌────────────────┐   ┌─────────────────┐   ┌───────────────────────────┐  |
-|   │ Student Routes │   │ Tracker Routes  │   │ Mock Interview Controller │  |
-|   └────────┬───────┘   └────────┬────────┘   └─────────────┬─────────────┘  |
-|            │                    │                          │                |
-|   ┌────────▼───────┐   ┌────────▼────────┐   ┌─────────────▼─────────────┐  |
-|   │ Profile Model  │   │ Internship Model│   │ AI Engine (Gemini / Demo) │  |
-|   └────────┬───────┘   └────────┬────────┘   └─────────────┬─────────────┘  |
-|            │                    │                          │                |
-|            └────────────────────┼──────────────────────────┘                |
-|                                 ▼                                           |
-|                     ┌────────────────────────┐                              |
-|                     │ Flask-SQLAlchemy (ORM) │                              |
-|                     └───────────┬────────────┘                              |
-+---------------------------------┼-------------------------------------------+
-                                  ▼
-                     ┌────────────────────────┐
-                     │  careerprep.db (SQLite)│
-                     │  - students            │
-                     │  - internships         │
-                     │  - applications        │
-                     │  - interviews          │
-                     │  - interview_questions │
+
                      │  - interview_answers   │
                      └────────────────────────┘
